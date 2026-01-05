@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aluguel de Casas e Apartamentos</title>
+  <meta name="description" content="Plataforma de aluguel de apartamentos e casas com segurança e praticidade." />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand svg {
+      height: 72px;
+    }
+
+    .brand svg * {
+      fill: #ffffff;
+      stroke: #ffffff;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 15px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ===== HERO CAROUSEL ===== */
+    .hero-carousel {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    .hero-carousel .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      padding: 20px;
+    }
+
+    .hero-carousel .slide.active {
+      opacity: 1;
+    }
+
+    .hero-carousel h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero-carousel p {
+      font-size: 18px;
+      max-width: 600px;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ===== BUSCA ===== */
+    .search {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search select,
+    .search input,
+    .search button {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .search button {
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    .search button:hover {
+      background: #1d4ed8;
+    }
+
+    /* ===== CARDS ===== */
+    .cards {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .card-body h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .price {
+      color: #16a34a;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: #fff;
+      max-width: 500px;
+      width: 90%;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .modal .close {
+      float: right;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .reserve-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .hero-carousel h2 { font-size: 26px; }
+      .hero-carousel p { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <!-- LOGO CASA 360 -->
+      <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+        <path d="M130 260 L250 160 L370 260" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="165" y="260" width="170" height="120" stroke-width="26" fill="none"/>
+        <rect x="225" y="300" width="20" height="20"/>
+        <rect x="255" y="300" width="20" height="20"/>
+        <rect x="225" y="330" width="20" height="20"/>
+        <rect x="255" y="330" width="20" height="20"/>
+        <path d="M130 360 C100 300, 120 230, 180 210 C240 190, 320 200, 360 260" fill="none" stroke-width="22" stroke-linecap="round"/>
+        <polygon points="350,245 390,260 350,275"/>
+        <text x="285" y="325" font-size="56" font-weight="700">360</text>
+        <text x="250" y="470" text-anchor="middle" font-size="86" font-weight="700" letter-spacing="4">CASA</text>
+        <text x="250" y="540" text-anchor="middle" font-size="68" font-weight="700">360</text>
+      </svg>
+      <h1>Imóveis para Alugar</h1>
+    </div>
+
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Apartamentos</a>
+      <a href="#">Casas</a>
+      <a href="#">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-carousel">
+  <div class="slide active" style="background-image:linear-gradient(rgba(15,23,42,.8),rgba(15,23,42,.8)),url('https://a0.muscache.com/im/pictures/1f3e1937-6376-4c56-bed2-88c2b7d2a5f9.jpg');">
+    <h2>Encontre o imóvel ideal para você</h2>
+    <p>Casas e apartamentos com os melhores preços em Salvador</p>
+  </div>
+
+  <div class="slide" style="background-image:linear-gradient(rgba(15,23,42,.8),rgba(15,23,42,.8)),url('https://a0.muscache.com/im/pictures/miso/Hosting-739885555326026812/original/90b188c8-0daa-42ae-b671-0aa07b077cd2.jpeg');">
+    <h2>Viva próximo ao mar</h2>
+    <p>Imóveis selecionados nas melhores praias</p>
+  </div>
+
+  <div class="slide" style="background-image:linear-gradient(rgba(15,23,42,.8),rgba(15,23,42,.8)),url('https://a0.muscache.com/im/pictures/hosting/Hosting-1305910525180191905/original/f6ec5c2d-9043-4f93-b0c5-d2381ae7fb19.jpeg');">
+    <h2>Conforto e sofisticação</h2>
+    <p>Coberturas e imóveis de alto padrão</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- BUSCA -->
+  <div class="search">
+    <select>
+      <option>Tipo de imóvel</option>
+      <option>Apartamento</option>
+      <option>Casa</option>
+    </select>
+
+    <select>
+      <option>Cidade ou bairro</option>
+      <option>Barra</option>
+      <option>Ondina</option>
+      <option>Rio Vermelho</option>
+      <option>Boca do Rio</option>
+      <option>Graça</option>
+      <option>Pituba</option>
+    </select>
+
+    <input type="date">
+    <input type="date">
+
+    <select>
+      <option>Preço por noite</option>
+      <option>R$ 199 – R$ 399</option>
+      <option>R$ 400 – R$ 699</option>
+      <option>R$ 700 – R$ 1.200</option>
+      <option>R$ 1.200 – R$ 2.000</option>
+    </select>
+
+    <button>Buscar</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688">
+      <div class="card-body">
+        <h3>Apartamento Boca do Rio</h3>
+        <p>⭐ 4,92 (98 avaliações)</p>
+        <p class="price">R$ 350 / noite</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+      <div class="card-body">
+        <h3>Apartamento Barra</h3>
+        <p>⭐ 4,95 (120 avaliações)</p>
+        <p class="price">R$ 420 / noite</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 - Plataforma de Aluguel de Imóveis
+</footer>
+
+<script>
+  const slides = document.querySelectorAll('.hero-carousel .slide');
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 4000);
+</script>
+
+</body>
+</html>
